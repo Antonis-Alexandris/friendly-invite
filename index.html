@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Friendly invitation</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 48px 16px; }
+    a { display: inline-block; background: #2f6f5e; color: #fff; padding: 14px 24px; border-radius: 10px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>You're invited on Friendly</h1>
+  <p><a id="open">Open in Friendly</a></p>
+  <p>Nothing happens? The app may not be installed. It isn't publicly available yet.</p>
+  <script>
+    const id = new URLSearchParams(location.search).get("id") || "";
+    document.getElementById("open").href = "friendly://details?id=" + encodeURIComponent(id);
+  </script>
+</body>
+</html>
